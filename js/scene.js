@@ -215,8 +215,9 @@ function start(renderer) {
     if (!still) { // the giant name sits behind him and slides the other way
       const h = host.clientHeight, x = narrow ? 0 : -look.x * h * 0.014; name.style.transform = `translate(${x}px,${p * h * 0.3}px)`;
     }
-    me.rotation.y = look.x * 0.15 + Math.sin(t * 0.5) * 0.012; u.yaw.value = me.rotation.y;
-    u.light.value.set(-0.3 + look.x * 0.9, 0.4 - look.y * 0.5, 0.95);
+    // the pictures already face a little to the right: turning further that way stretches his cheek and ear, so the range leans left
+    me.rotation.y = -0.065 + look.x * 0.085 + Math.sin(t * 0.5) * 0.012; u.yaw.value = me.rotation.y;
+    u.light.value.set(-0.35 + look.x * 0.5, 0.4 - look.y * 0.5, 0.95);
     cloud.scale.x = narrow ? 0.72 : 1;
     cloud.rotation.y = Math.sin(t * 0.22) * 0.06 - look.x * 0.07;
   }
