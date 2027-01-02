@@ -9,8 +9,19 @@
 <meta property="og:title" content="Prasanth D">
 <meta property="og:description" content="I teach computer science in Coimbatore and use machine learning on medical data. My papers, talks and photos are here.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://prasanth-edison.github.io/">
+<meta property="og:image" content="https://prasanth-edison.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prasanth D, Assistant Professor in Coimbatore, standing with a tablet under his arm">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://prasanth-edison.github.io/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","url":"https://prasanth-edison.github.io/","mainEntity":{"@type":"Person","name":"Prasanth D","url":"https://prasanth-edison.github.io/","image":"https://prasanth-edison.github.io/img/share.jpg","jobTitle":"Assistant Professor","worksFor":{"@type":"CollegeOrUniversity","name":"Sri Krishna Knowledge Foundation","address":"Coimbatore, Tamil Nadu, India"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Rathinam College of Arts & Science"},{"@type":"CollegeOrUniversity","name":"Pope's College, Tuticorin"}],"knowsAbout":["Data mining","Machine learning","Medical image analysis","Agentic AI"],"knowsLanguage":["ta","en"],"identifier":"https://orcid.org/0009-0004-3728-5780","sameAs":["https://orcid.org/0009-0004-3728-5780","https://www.linkedin.com/in/prasanth-d-b20926253/","https://github.com/Prasanth-Edison"]}}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b4446'/%3E%3Ccircle cx='11' cy='12' r='4' fill='%23f0b84b'/%3E%3Ccircle cx='21' cy='11' r='3' fill='%239fdcd0'/%3E%3Ccircle cx='18' cy='22' r='4' fill='%23e9785a'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -35,10 +46,10 @@
   <img class="hero-fallback" src="img/me/open.webp" loading="lazy" alt="" width="760" height="1480">
   <div class="hero-text">
     <p class="hero-line">Chalk on my hands, data on my mind.</p>
-    <p class="hero-role">Assistant Professor at Sri Krishna Knowledge Foundation, Coimbatore. PhD in data mining, still in progress.</p>
+    <p class="hero-role">Assistant Professor in Coimbatore. I use machine learning on medical scans and data.</p>
     <p class="actions">
       <a class="btn btn-gold" href="#research">See my research</a>
-      <a class="btn btn-line" href="#contact">Get in touch</a>
+      <a class="btn btn-line" href="Prasanth-D-CV.pdf" download>Download CV</a>
     </p>
   </div>
   <div class="lab" id="lab" hidden><span id="step"></span><button id="deal" type="button">Use new points</button><button class="pause" type="button" aria-label="Pause movement"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button></div>
@@ -68,15 +79,26 @@
 <section class="research" id="research">
   <div class="wrap">
     <div class="head"><h2 data-split>Research</h2>
-    <p class="lede">The sketches move so you can see the idea without reading the whole paper. Their data is made up. Please don’t quote it!</p></div>
+    <p class="lede">The drawings show the idea behind each paper. Their data is made up. Please don’t quote it! The real papers are linked here and on my <a href="https://orcid.org/0009-0004-3728-5780" rel="noopener">ORCID page</a>.</p></div>
     <div class="papers" id="papers">
-      <article class="paper paper-wide">
+      <article class="paper">
+        <canvas data-viz="stack" aria-hidden="true"></canvas>
+        <div>
+          <h3>Interpretable Appendicitis Detection using EfficientNetB1 and SHAP with CT Imaging Across Age Groups</h3>
+          <p class="meta">IEEE conference paper, August 2025</p>
+          <p class="found">The model looks through a stack of CT slices and says whether it sees appendicitis. SHAP then marks the slices and areas that led to the answer. Cross-validated tests showed better accuracy and sensitivity.</p>
+          <p>9th International Conference on Inventive Systems and Control. With five co-authors</p>
+          <p class="links"><a href="https://doi.org/10.1109/icisc65841.2025.11187862" rel="noopener">Read the appendicitis paper</a><button class="cite" type="button" hidden data-cite="R. Natarajan, N. Karthikeyan, S. Krishna, D. Prasanth, R. Muniappan, and N. Thangarasu, “Interpretable Appendicitis Detection using EfficientNetB1 and SHAP with CT Imaging Across Age Groups,” in 2025 9th International Conference on Inventive Systems and Control (ICISC), 2025, pp. 206–211, doi: 10.1109/ICISC65841.2025.11187862." aria-label="Copy citation for the appendicitis paper">Copy citation</button></p>
+        </div>
+      </article>
+      <article class="paper">
         <canvas data-viz="logistic" aria-hidden="true"></canvas>
         <div>
           <h3>Breast Cancer Classification Using Logistic Regression on Morphometric Features from Fine-Needle Aspiration: A Comprehensive Machine Learning Framework</h3>
           <p class="meta">Journal article, August 2026</p>
+          <p class="found">A simple model got 92.11% of the held-out cases right on the Wisconsin dataset. The shape and size of the cell nuclei told it the most.</p>
           <p>International Journal of Creative and Open Research in Engineering and Management, vol. 2, issue 8</p>
-          <a href="https://doi.org/10.55041/ijcope.v2i8.061" rel="noopener">Read the breast cancer paper</a>
+          <p class="links"><a href="https://doi.org/10.55041/ijcope.v2i8.061" rel="noopener">Read the breast cancer paper</a><button class="cite" type="button" hidden data-cite="D. Prasanth and R. Hanush Shandilya, “Breast Cancer Classification Using Logistic Regression on Morphometric Features from Fine-Needle Aspiration: A Comprehensive Machine Learning Framework,” International Journal of Creative and Open Research in Engineering and Management, vol. 2, no. 8, pp. 1–9, 2026, doi: 10.55041/ijcope.v2i8.061." aria-label="Copy citation for the breast cancer paper">Copy citation</button></p>
         </div>
       </article>
       <article class="paper book">
@@ -84,61 +106,18 @@
         <div>
           <h3>AI Powered Future With Machine Learning Principles and Techniques</h3>
           <p class="meta">Book, October 2025</p>
+          <p class="found">The main ideas behind AI and machine learning, written for students and for people already at work.</p>
           <p>Scientific Research Publication</p>
-          <a href="https://www.amazon.in/dp/B0FXCY7646" rel="noopener">See the book on Amazon</a>
-        </div>
-      </article>
-      <article class="paper">
-        <canvas data-viz="heat" aria-hidden="true"></canvas>
-        <div>
-          <h3>Interpretable Appendicitis Detection using EfficientNetB1 and SHAP with CT Imaging Across Age Groups</h3>
-          <p class="meta">IEEE conference paper, August 2025</p>
-          <p>9th International Conference on Inventive Systems and Control</p>
-          <a href="https://doi.org/10.1109/icisc65841.2025.11187862" rel="noopener">Read the appendicitis paper</a>
-        </div>
-      </article>
-      <article class="paper">
-        <canvas data-viz="segment" aria-hidden="true"></canvas>
-        <div>
-          <h3>Optimization techniques applied on image segmentation process by prediction of data using data mining techniques</h3>
-          <p class="meta">Journal article, April 2025</p>
-          <p>International Journal of Electrical and Computer Engineering</p>
-          <a href="https://doi.org/10.11591/ijece.v15i2.pp2161-2171" rel="noopener">Read the segmentation paper</a>
-        </div>
-      </article>
-      <article class="paper">
-        <canvas data-viz="stress" aria-hidden="true"></canvas>
-        <div>
-          <h3>A Survey on Artificial Intelligence – Powered Stress Monitoring and Adaptive Solution</h3>
-          <p class="meta">Journal article, February 2026</p>
-          <p>International Journal of Innovative Research in Technology, vol. 12, issue 9. Paper ID 192805</p>
-        </div>
-      </article>
-      <article class="paper">
-        <canvas data-viz="anomaly" aria-hidden="true"></canvas>
-        <div>
-          <h3>Intelligent Machine Learning Framework Machinery for Anomaly Prediction and Maintenance in Complex Systems</h3>
-          <p class="meta">Published patent application, December 2025</p>
-          <p>Patent Office, Government of India. Application 202541112185</p>
+          <p class="links"><a href="https://www.amazon.in/dp/B0FXCY7646" rel="noopener">See the book on Amazon</a><button class="cite" type="button" hidden data-cite="D. Prasanth, AI Powered Future With Machine Learning Principles and Techniques. Scientific Research Publication, 2025." aria-label="Copy citation for the book">Copy citation</button></p>
         </div>
       </article>
     </div>
-    <figure class="how">
-      <svg class="wide" viewBox="0 0 960 250" role="img" aria-label="A CT scan goes into the EfficientNetB1 model, which answers whether it sees appendicitis. SHAP then marks the areas of the scan that led to that answer.">
-        <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-        <g fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)"><path class="flow" d="M200 70H372"/><path class="flow" d="M580 70H752"/><path class="flow" d="M480 114V168"/><path class="flow back" d="M376 196H110V122"/></g>
-        <g class="boxes"><rect x="20" y="26" width="180" height="88" rx="14"/><rect class="main" x="380" y="26" width="200" height="88" rx="14"/><rect x="760" y="26" width="180" height="88" rx="14"/><rect class="hot" x="380" y="176" width="200" height="54" rx="14"/></g>
-        <g class="labels" text-anchor="middle"><text x="110" y="76">CT scan</text><text class="inv" x="480" y="76">EfficientNetB1</text><text x="850" y="64">Appendicitis,</text><text x="850" y="88">or not</text><text x="480" y="209">SHAP</text></g>
-        <g class="notes" text-anchor="middle"><text x="286" y="56">reads</text><text x="666" y="56">answers</text><text x="492" y="148" text-anchor="start">explained by</text><text x="243" y="220">marks the areas that counted</text></g>
-      </svg>
-      <svg class="tall" viewBox="0 0 340 420" role="img" aria-label="A CT scan goes into the EfficientNetB1 model, which answers whether it sees appendicitis. SHAP then marks the areas of the scan that led to that answer.">
-        <g fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)"><path class="flow" d="M100 72V152"/><path class="flow" d="M100 220V300"/><path class="flow" d="M196 190H234V152"/><path class="flow" d="M280 104V38H200"/></g>
-        <g class="boxes"><rect x="8" y="8" width="184" height="64" rx="14"/><rect class="main" x="8" y="156" width="184" height="64" rx="14"/><rect x="8" y="304" width="184" height="76" rx="14"/><rect class="hot" x="220" y="106" width="112" height="44" rx="12"/></g>
-        <g class="labels" text-anchor="middle"><text x="100" y="46">CT scan</text><text class="inv" x="100" y="194">EfficientNetB1</text><text x="100" y="337">Appendicitis,</text><text x="100" y="361">or not</text><text x="276" y="134">SHAP</text></g>
-        <g class="notes"><text x="110" y="116">reads</text><text x="110" y="264">answers</text><text x="222" y="212">explained by</text><text x="208" y="22">marks the areas</text></g>
-      </svg>
-      <figcaption>The appendicitis model answers first. Then SHAP marks the parts of the scan that led to that answer.</figcaption>
-    </figure>
+    <ul class="works">
+      <li><p class="when">Feb 2026</p><div><h3>A Survey on Artificial Intelligence – Powered Stress Monitoring and Adaptive Solution</h3><p>We reviewed how AI spots stress from body signals and wearables, and where privacy and accuracy are still a problem. IJIRT, vol. 12, issue 9.</p></div><p class="links"><a href="https://ijirt.org/article?manuscript=192805" rel="noopener">Read the survey</a><button class="cite" type="button" hidden data-cite="D. Prasanth, V. Rukeshbharathi, D. Sangamithra, and N. Sathyapriya, “A Survey on Artificial Intelligence – Powered Stress Monitoring and Adaptive Solution,” International Journal of Innovative Research in Technology, vol. 12, no. 9, pp. 2120–2122, 2026." aria-label="Copy citation for the stress survey">Copy citation</button></p></li>
+      <li><p class="when">Dec 2025</p><div><h3>Intelligent Machine Learning Framework Machinery for Anomaly Prediction and Maintenance in Complex Systems</h3><p>Published patent application for software that spots a fault early and estimates how long the machine has left. Indian Patent Office, application 202541112185.</p></div></li>
+      <li><p class="when">Apr 2025</p><div><h3>Optimization techniques applied on image segmentation process by prediction of data using data mining techniques</h3><p>We joined colour rules with fuzzy clustering and used it on camera trap photos, to predict how old a tiger is. IJECE, vol. 15, issue 2.</p></div><p class="links"><a href="https://doi.org/10.11591/ijece.v15i2.pp2161-2171" rel="noopener">Read the segmentation paper</a><button class="cite" type="button" hidden data-cite="R. Muniappan et al., “Optimization techniques applied on image segmentation process by prediction of data using data mining techniques,” International Journal of Electrical and Computer Engineering, vol. 15, no. 2, pp. 2161–2171, 2025, doi: 10.11591/ijece.v15i2.pp2161-2171." aria-label="Copy citation for the segmentation paper">Copy citation</button></p></li>
+    </ul>
+    <p class="sr" id="said" role="status"></p>
   </div>
 </section>
 
@@ -166,6 +145,14 @@
 
 <section class="activities" id="activities">
   <div class="wrap">
+    <div class="invited">
+      <div class="head"><h2 data-split>Invited as a resource person</h2><p class="lede">I give talks on AI tools, automation and research methods. <a href="#contact">Ask me to speak</a></p></div>
+      <ol>
+        <li><p class="when">24 February 2026</p><h3>Agentic AI</h3><p>Seminar for first, second and third year students. Department of Computer Technology and the Innovation Council, SNMV College, Coimbatore</p></li>
+        <li><p class="when">3 January 2025</p><h3>Hands-on with Gemini</h3><p>Faculty development programme for more than 106 staff. SNMV College, Coimbatore</p></li>
+        <li><p class="when">10 October 2024</p><h3>Research methodology</h3><p>Guest lecture for the IT Department. Pope’s College, Tuticorin</p></li>
+      </ol>
+    </div>
     <div class="head"><h2 data-split>What I’ve been up to</h2>
     <div class="filters" id="filters" role="group" aria-label="Filter activities" hidden>
       <button type="button" data-kind="all" aria-pressed="true">Everything</button>
@@ -218,6 +205,22 @@
 </section>
 
 <section class="experience" id="experience">
+  <div class="wrap journey">
+    <h2 data-split>From Tuticorin to Coimbatore</h2>
+    <div class="route" data-fx="draw">
+      <svg class="wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ghost" d="M1 84C8 84 8 66 15 66C22 66 22 58 29 58C36 58 36 44 43 44C50 44 50 36 57 36C64 36 64 20 71 20C78 20 78 8 85 8"/><path class="ink" d="M1 84C8 84 8 66 15 66C22 66 22 58 29 58C36 58 36 44 43 44C50 44 50 36 57 36C64 36 64 20 71 20C78 20 78 8 85 8"/></svg>
+      <svg class="tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ghost" d="M30 7.142857142857143C30 14.2857 70 14.2857 70 21.428571428571427C70 28.5714 30 28.5714 30 35.714285714285715C30 42.8571 70 42.8571 70 50.0C70 57.1429 30 57.1429 30 64.28571428571429C30 71.4286 70 71.4286 70 78.57142857142857C70 85.7143 30 85.7143 30 92.85714285714286"/><path class="ink" d="M30 7.142857142857143C30 14.2857 70 14.2857 70 21.428571428571427C70 28.5714 30 28.5714 30 35.714285714285715C30 42.8571 70 42.8571 70 50.0C70 57.1429 30 57.1429 30 64.28571428571429C30 71.4286 70 71.4286 70 78.57142857142857C70 85.7143 30 85.7143 30 92.85714285714286"/></svg>
+      <ol>
+        <li style="--x:1;--y:84;--vx:30;--at:0.000"><p class="when">2019</p><h3>BSc in Tuticorin</h3><p>Pope’s College</p></li>
+        <li style="--x:15;--y:66;--vx:70;--at:0.167"><p class="when">2022</p><h3>MSc in Coimbatore</h3><p>Rathinam College</p></li>
+        <li style="--x:29;--y:58;--vx:30;--at:0.333"><p class="when">Jun 2024</p><h3>First teaching job</h3><p>SNMV College</p></li>
+        <li style="--x:43;--y:44;--vx:70;--at:0.500"><p class="when">Oct 2024</p><h3>First guest lecture</h3><p>Back at Pope’s College</p></li>
+        <li style="--x:57;--y:36;--vx:30;--at:0.667"><p class="when">2025</p><h3>PhD begins</h3><p>Data mining, Rathinam College</p></li>
+        <li style="--x:71;--y:20;--vx:70;--at:0.833"><p class="when">Oct 2025</p><h3>First book</h3><p>AI Powered Future</p></li>
+        <li style="--x:85;--y:8;--vx:30;--at:1.000"><p class="when">Sep 2026</p><h3>Where I teach now</h3><p>Sri Krishna Knowledge Foundation</p></li>
+      </ol>
+    </div>
+  </div>
   <div class="wrap path">
     <div>
       <h2 data-split>Where I’ve taught</h2>
@@ -288,14 +291,15 @@
     <p class="actions">
       <a class="btn btn-gold" href="mailto:prasanthedisonon17@gmail.com">prasanthedisonon17@gmail.com</a>
       <a class="btn btn-line" href="https://www.linkedin.com/in/prasanth-d-b20926253/" rel="noopener">LinkedIn</a>
+      <a class="btn btn-line" href="https://orcid.org/0009-0004-3728-5780" rel="noopener">ORCID</a>
+      <a class="btn btn-line" href="Prasanth-D-CV.pdf" download>Download CV</a>
     </p>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><p>© 2026 Prasanth D, Coimbatore</p><a href="#top">Back to top</a></div></footer>
+<footer><div class="wrap"><p>© 2027 Prasanth D, Coimbatore</p><a href="#top">Back to top</a></div></footer>
 
 <script type="module" src="js/site.js"></script>
-<script type="module" src="js/scene.js"></script>
 </body>
 </html>

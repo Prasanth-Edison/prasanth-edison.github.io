@@ -15,7 +15,7 @@ pauses.forEach((b) => b.addEventListener('click', () => {
 const words = (el, make) => { const t = el.textContent.trim().split(/\s+/); el.replaceChildren(...t.flatMap((w, i) => [make(w, i), ' '])); return t.length; };
 const node = (tag, text, name, i) => { const n = document.createElement(tag); n.append(text); if (name) n.style.setProperty(name, i); return n; };
 if (!still) {
-  const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('waiting'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('waiting'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px 12% 0px' });
   document.querySelectorAll('[data-split]').forEach((h) => {
     words(h, (w, i) => { const o = node('span', node('span', w)); o.className = 'w'; o.style.setProperty('--i', i); return o; });
     if (h.getBoundingClientRect().top > innerHeight) h.classList.add('waiting');
@@ -25,14 +25,14 @@ if (!still) {
 
   // scroll effects share one reading of the page per frame
   const cards = [...document.querySelectorAll('.paper')], fx = [...document.querySelectorAll('[data-fx]')], run = document.querySelector('.strip-run');
-  const spans = { read: [0.88, 0.42], open: [1, 0.35], line: [0.75, 0.6] };
+  const spans = { read: [0.88, 0.42], open: [1, 0.35], line: [0.75, 0.6], draw: [0.8, 0.25] };
   let due = false, lastY = scrollY, speed = 0;
   const paint = () => {
     due = false; const H = innerHeight;
     for (const el of fx) {
       const b = el.getBoundingClientRect(), [a, z] = spans[el.dataset.fx];
       if (b.bottom < -H || b.top > 2 * H) continue;
-      const p = el.dataset.fx === 'line' ? (H * a - b.top) / b.height : (H * a - b.top) / (H * (a - z));
+      const p = el.dataset.fx === 'line' || (el.dataset.fx === 'draw' && b.height > H * 0.7) ? (H * a - b.top) / b.height : (H * a - b.top) / (H * (a - z));
       el.style.setProperty('--p', clamp(p, 0, 1).toFixed(3));
     }
     const tops = cards.map((c) => c.getBoundingClientRect().top), pinned = getComputedStyle(cards[0]).position === 'sticky';
@@ -77,6 +77,17 @@ if (!still && matchMedia('(hover:hover) and (pointer:fine)').matches) document.q
     for (const [n, v] of [['--ry', `${(x - 0.5) * k}deg`], ['--rx', `${(0.5 - y) * k}deg`], ['--mx', `${x * 100}%`], ['--my', `${y * 100}%`]]) c.style.setProperty(n, v);
   });
   c.addEventListener('pointerleave', () => { c.classList.remove('tilt'); c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
+});
+
+// copy a paper's citation
+document.querySelectorAll('.cite').forEach((b) => {
+  b.hidden = !navigator.clipboard;
+  b.addEventListener('click', async () => {
+    let said = 'Citation copied';
+    try { await navigator.clipboard.writeText(b.dataset.cite); } catch { said = 'Could not copy'; }
+    b.textContent = said; $('said').textContent = said; clearTimeout(b.t);
+    b.t = setTimeout(() => { b.textContent = 'Copy citation'; $('said').textContent = ''; }, 2200);
+  });
 });
 
 // photo panels: one opens at a time, from scrolling, pointing, tabbing or tapping
@@ -125,7 +136,7 @@ const big = $('big');
 
 // activities: the latest six first; everything else behind one button or a filter
 const filters = document.getElementById('filters'), count = document.getElementById('count'), all = document.getElementById('show-all');
-const items = [...document.querySelectorAll('.activities li')], LATEST = 6;
+const items = [...document.querySelectorAll('.year li')], LATEST = 6;
 let kind = 'all', open = false;
 function show() {
   items.forEach((li) => { li.hidden = kind !== 'all' ? li.dataset.kind !== kind : !open && items.indexOf(li) >= LATEST; });
@@ -147,6 +158,13 @@ const GOLD = '#ffc24a', AQUA = '#a4ecdf', CORAL = '#ff8a68', DIM = '#2b6665';
 const seeded = (s) => () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) + 0x6d2b79f5 | 0) >>> 0) / 4294967296;
 const ease = (t) => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
 
+const scan = { at: null, s: 5 };   // where the pointer is down the stack of slices, or null
+{
+  const c = document.querySelector('[data-viz=stack]');
+  // the resting stack is what you point at, so a slice sliding out never changes the choice
+  c.addEventListener('pointermove', (e) => { const b = c.getBoundingClientRect(); scan.at = clamp(((e.clientY - b.top) / b.height - 0.16) / 0.68, 0, 1); if (halted()) draw(c, 4.5); });
+  for (const n of ['pointerleave', 'pointercancel']) c.addEventListener(n, () => { scan.at = null; if (halted()) draw(c, 4.5); });
+}
 const pointer = { x: 0.8, y: 0.4 };
 $('contact').addEventListener('pointermove', (e) => { const b = $('contact').getBoundingClientRect(); pointer.x = (e.clientX - b.left) / b.width; pointer.y = (e.clientY - b.top) / b.height; }, { passive: true });
 
@@ -180,57 +198,30 @@ const sketches = {
     for (let i = 0; i <= 80; i++) ctx.lineTo(X(i / 80), Y(p(i / 80)));
     ctx.stroke();
   },
-  // a scan outline with an attention patch that finds its spot
-  heat(ctx, w, h, t) {
-    const cx = w / 2, cy = h / 2, R = h * 0.4;
-    const ring = (a, b, s, c) => { ctx.strokeStyle = c; ctx.lineWidth = s; ctx.beginPath(); ctx.ellipse(cx, cy, a, b, 0, 0, 7); ctx.stroke(); };
-    ring(R * 1.4, R, 5, '#5b9490'); ring(R * 1.24, R * 0.84, 1.5, DIM);
-    ctx.fillStyle = '#4d8582'; ctx.beginPath(); ctx.arc(cx, cy + R * 0.55, R * 0.17, 0, 7); ctx.fill();
-    ctx.fillStyle = '#1c5554';
-    [[-0.7, -0.25, 0.32], [0.62, -0.3, 0.36], [0.05, -0.2, 0.26], [0.55, 0.3, 0.22], [-0.3, 0.2, 0.2]].forEach(([x, y, s]) => { ctx.beginPath(); ctx.ellipse(cx + x * R, cy + y * R, s * R * 1.2, s * R, x, 0, 7); ctx.fill(); });
-    const s = ease((t % 8) / 4), hx = cx + R * (0.9 - 1.6 * s), hy = cy + R * (-0.45 + 0.75 * s) + Math.sin(t) * 2;
-    const g = ctx.createRadialGradient(hx, hy, 0, hx, hy, R * (0.85 - 0.35 * s));
-    g.addColorStop(0, '#ff8a5ef0'); g.addColorStop(0.4, '#f0b84ba0'); g.addColorStop(1, '#f0b84b00');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-  },
-  // a grid of noisy cells collapsing into three regions
-  segment(ctx, w, h, t) {
-    const n = Math.max(20, Math.round(w / 18)), s = w / n, rows = Math.ceil(h / s), r = seeded(21), front = ((t % 8) / 5) * 1.3;
-    const col = ['#17504f', AQUA, GOLD];
-    for (let y = 0; y < rows; y++) for (let x = 0; x < n; x++) {
-      const u = x / n, v = y / rows, noise = r();
-      const d1 = Math.hypot((u - 0.36) * 1.7, v - 0.5), d2 = Math.hypot((u - 0.68) * 1.8, v - 0.42);
-      const region = d1 < 0.33 ? 1 : d2 < 0.25 ? 2 : 0;
-      if (u < front) { ctx.fillStyle = col[region]; ctx.globalAlpha = 0.92; }
-      else { ctx.fillStyle = '#8fbdb6'; ctx.globalAlpha = 0.08 + (region ? 0.3 : 0.05) + noise * 0.4; }
-      ctx.fillRect(x * s + 0.5, y * s + 0.5, s - 1, s - 1);
+  // CT slices as one line drawing: the slice you point at slides out and shows the area that counted
+  stack(ctx, w, h, t) {
+    const N = 11, A = 50, S = Math.min(w / 262, h / 282), GAP = 9, auto = scan.at === null;
+    const want = auto ? 5.5 + 3.5 * Math.sin(t * 0.45) : (N - 1) * (1 - scan.at);
+    scan.s = halted() ? want : scan.s + (want - scan.s) * 0.13;
+    const cx = w / 2 - 26 * S, cy = h / 2 + 36 * S, pick = Math.round(scan.s);
+    ctx.lineJoin = 'round';
+    for (let i = 0; i < N; i++) {
+      const d = i - scan.s, out = Math.exp(-d * d * 2.2), z = (i - (N - 1) / 2) * GAP + Math.tanh(d * 1.3) * 34 + (N - 1) / 2 * GAP - 2, x0 = out * 60;
+      const P = (x, y, up = 0) => [cx + (x + x0 - y) * 0.866 * S, cy + (x + x0 + y) * 0.5 * S - (z + up) * S];
+      const shape = (f, n, up) => { ctx.beginPath(); for (let k = 0; k < n; k++) ctx.lineTo(...P(...f((k / n) * Math.PI * 2), up)); ctx.closePath(); };
+      // a squircle reads as a rounded plate
+      const plate = (a) => { const c = Math.cos(a), s = Math.sin(a); return [A * Math.sign(c) * Math.abs(c) ** 0.28, A * Math.sign(s) * Math.abs(s) ** 0.28]; };
+      const oval = (x, y, a, b) => (q) => [x + a * Math.cos(q), y + b * Math.sin(q)];
+      const on = i === pick, grow = 1 - Math.abs(i - 5) * 0.035;
+      ctx.fillStyle = '#082f32'; ctx.strokeStyle = on ? GOLD : '#4f8a86'; ctx.lineWidth = on ? 2 : 1.1;
+      shape(plate, 72, -2.4); ctx.fill(); ctx.stroke(); shape(plate, 72, 0); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = on ? '#b9d3ce' : '#3a716e'; ctx.lineWidth = 1.1;
+      shape(oval(0, 0, 41 * grow, 32 * grow), 48); ctx.stroke(); shape(oval(0, 0, 37 * grow, 28 * grow), 48); ctx.stroke();
+      shape(oval(0, 19, 6, 5), 20); ctx.stroke();
+      shape(oval(-20 + i * 0.5, -3, 11 - i * 0.3, 13 - i * 0.5), 28); ctx.stroke(); shape(oval(18, -12 + i * 0.3, 6 + i * 0.4, 8), 28); ctx.stroke();
+      const hot = 1 - Math.abs(i - 4) / 3.5;
+      if (on && hot > 0) for (const r of [11, 7.5, 4]) { ctx.strokeStyle = CORAL; ctx.lineWidth = 1.8; shape(oval(20, 6, r * (0.5 + hot * 0.5), r * 0.8 * (0.5 + hot * 0.5)), 28); ctx.stroke(); }
     }
-    ctx.globalAlpha = 1;
-  },
-  // a pulse that speeds up, then settles
-  stress(ctx, w, h, t) {
-    const beat = (x) => { const f = x - Math.floor(x); return Math.exp(-((f - 0.5) ** 2) / 0.0012) - 0.28 * Math.exp(-((f - 0.58) ** 2) / 0.002) + 0.12 * Math.exp(-((f - 0.28) ** 2) / 0.004); };
-    ctx.lineWidth = 2.5; ctx.lineJoin = 'round';
-    let prev = null;
-    for (let i = 0; i <= w; i += 2) {
-      const x = i / w, tense = Math.exp(-((x - 0.5) ** 2) / 0.03), phase = x * 5 + 1.1 * Math.tanh((x - 0.5) * 6) + t * 0.35;
-      const y = h * 0.58 - beat(phase) * h * (0.24 + 0.16 * tense);
-      if (prev) { ctx.strokeStyle = tense > 0.45 ? CORAL : AQUA; ctx.beginPath(); ctx.moveTo(...prev); ctx.lineTo(i, y); ctx.stroke(); }
-      prev = [i, y];
-    }
-  },
-  // machine signal inside its expected band, with one outlier flagged
-  anomaly(ctx, w, h, t) {
-    const base = (x) => h * 0.55 + Math.sin(x * 9 + t * 0.6) * h * 0.09 + Math.sin(x * 23 + t) * h * 0.025, spot = 0.72;
-    ctx.fillStyle = '#15504f'; ctx.beginPath();
-    for (let i = 0; i <= 60; i++) ctx.lineTo((i / 60) * w, base(i / 60) - h * 0.12);
-    for (let i = 60; i >= 0; i--) ctx.lineTo((i / 60) * w, base(i / 60) + h * 0.12);
-    ctx.fill();
-    const y = (x) => base(x) - h * 0.34 * Math.exp(-((x - spot) ** 2) / 0.0006);
-    ctx.strokeStyle = AQUA; ctx.lineWidth = 2.5; ctx.beginPath();
-    for (let i = 0; i <= 240; i++) ctx.lineTo((i / 240) * w, y(i / 240));
-    ctx.stroke();
-    ctx.strokeStyle = CORAL; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(spot * w, y(spot), 11 + Math.sin(t * 3) * 2, 0, 7); ctx.stroke();
   },
 };
 
@@ -262,3 +253,6 @@ const watch = new IntersectionObserver((entries) => {
 });
 document.querySelectorAll('canvas[data-viz]').forEach((c) => watch.observe(c));
 if (still) addEventListener('resize', () => document.querySelectorAll('canvas[data-viz]').forEach((c) => draw(c, 4.5)));
+
+// the 3D opening is heavy, so it starts once the words are on screen
+requestAnimationFrame(() => setTimeout(() => import('./scene.js'), 60));
